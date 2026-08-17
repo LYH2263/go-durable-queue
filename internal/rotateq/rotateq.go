@@ -8,6 +8,6 @@ func Open(path string) (*Segment, error) {
 }
 func (s *Segment) Close() error { return s.f.Close() }
 func Rotate(dir string, seg *Segment) error {
-	if err := os.Remove(seg.path); err != nil { return err }
-	return seg.Close()
+	if err := seg.Close(); err != nil { return err }
+	return os.Remove(seg.path)
 }
